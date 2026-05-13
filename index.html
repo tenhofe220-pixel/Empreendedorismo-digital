@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Guia Completo do Empreendedorismo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy:   #0D1B2A;
+    --navy2:  #162336;
+    --gold:   #E8A020;
+    --gold2:  #F5C050;
+    --cream:  #FDF8F0;
+    --smoke:  #F5F7FA;
+    --gray:   #6B7280;
+    --dark:   #1F2937;
+    --white:  #ffffff;
+    --radius: 12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 80px 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(232,160,32,.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(232,160,32,.10) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 1100px;
+    width: 100%;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(232,160,32,.15);
+    border: 1px solid rgba(232,160,32,.4);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+    animation: fadeUp .6s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    animation: fadeUp .7s .1s ease both;
+  }
+
+  .hero h1 span { color: var(--gold); }
+
+  .hero p {
+    color: rgba(255,255,255,.7);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 32px;
+    animation: fadeUp .7s .2s ease both;
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: fadeUp .7s .3s ease both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: var(--navy);
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 18px 36px;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    text-decoration: none;
+    text-align: center;
+    display: block;
+    box-shadow: 0 8px 30px rgba(232,160,32,.35);
+    letter-spacing: .3px;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(232,160,32,.5);
+  }
+
+  .guarantee-note {
+    color: rgba(255,255,255,.5);
+    font-size: .82rem;
+    text-align: center;
+  }
+
+  /* mock ebook cover */
+  .ebook-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: floatIn .9s .2s ease both;
+  }
+
+  .book-wrap {
+    position: relative;
+    width: 220px;
+  }
+
+  .book {
+    width: 220px;
+    height: 300px;
+    background: linear-gradient(160deg, var(--navy2) 0%, #0a1520 100%);
+    border-radius: 4px 14px 14px 4px;
+    box-shadow:
+      -6px 6px 0 #06101a,
+      6px 16px 50px rgba(0,0,0,.6),
+      0 0 80px rgba(232,160,32,.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .book::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 10px;
+    background: linear-gradient(to right, #04080e, #0a1520);
+    border-right: 1px solid rgba(255,255,255,.06);
+  }
+
+  .book::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--gold2), var(--gold));
+  }
+
+  .book-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .book-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.3;
+    margin-bottom: 14px;
+  }
+
+  .book-divider {
+    width: 40px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 14px;
+  }
+
+  .book-subtitle {
+    font-size: 9px;
+    color: rgba(255,255,255,.5);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1.6;
+  }
+
+  .book-badge {
+    position: absolute;
+    bottom: -12px;
+    right: -12px;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    text-align: center;
+    line-height: 1.3;
+    box-shadow: 0 6px 20px rgba(232,160,32,.5);
+  }
+
+  /* ── SOCIAL PROOF BAR ── */
+  .social-bar {
+    background: var(--navy2);
+    border-top: 1px solid rgba(255,255,255,.06);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    padding: 20px 24px;
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+    color: var(--white);
+  }
+
+  .stat strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+  }
+
+  .stat span {
+    font-size: .8rem;
+    color: rgba(255,255,255,.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 80px 24px; }
+
+  .container { max-width: 1000px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 1.05rem;
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 580px;
+    margin-bottom: 48px;
+  }
+
+  /* ── WHAT YOU GET ── */
+  .what-bg { background: var(--white); }
+
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .chapter-card {
+    background: var(--cream);
+    border: 1px solid rgba(13,27,42,.08);
+    border-radius: var(--radius);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+  }
+
+  .chapter-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(13,27,42,.1);
+  }
+
+  .chapter-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold2));
+  }
+
+  .chapter-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .chapter-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  .chapter-desc {
+    font-size: .9rem;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ── BENEFITS ── */
+  .benefits-bg { background: var(--navy); }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 28px;
+  }
+
+  .benefit {
+    text-align: center;
+  }
+
+  .benefit-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(232,160,32,.12);
+    border: 1px solid rgba(232,160,32,.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 1.5rem;
+  }
+
+  .benefit h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .benefit p {
+    font-size: .88rem;
+    color: rgba(255,255,255,.5);
+    line-height: 1.6;
+  }
+
+  .benefits-bg .section-title { color: var(--white); }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-bg { background: var(--smoke); }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .testi-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 32px;
+    position: relative;
+    box-shadow: 0 2px 20px rgba(13,27,42,.06);
+  }
+
+  .stars { color: var(--gold); font-size: 1rem; margin-bottom: 14px; }
+
+  .testi-text {
+    font-size: .95rem;
+    color: var(--dark);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy), var(--navy2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-weight: 700;
+    font-size: .9rem;
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-weight: 600;
+    font-size: .9rem;
+    color: var(--navy);
+  }
+
+  .author-role {
+    font-size: .8rem;
+    color: var(--gray);
+  }
+
+  /* ── PRICING ── */
+  .pricing-bg { background: var(--white); }
+
+  .price-box {
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--navy);
+    border-radius: 20px;
+    padding: 48px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(13,27,42,.25);
+  }
+
+  .price-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--gold2));
+  }
+
+  .price-tag {
+    display: inline-block;
+    background: rgba(232,160,32,.15);
+    border: 1px solid rgba(232,160,32,.35);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+
+  .price-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .price-sub {
+    color: rgba(255,255,255,.5);
+    font-size: .9rem;
+    margin-bottom: 28px;
+  }
+
+  .price-old {
+    color: rgba(255,255,255,.35);
+    font-size: .95rem;
+    text-decoration: line-through;
+    margin-bottom: 4px;
+  }
+
+  .price-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .price-value sup {
+    font-size: 1.4rem;
+    vertical-align: super;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .price-note {
+    color: rgba(255,255,255,.4);
+    font-size: .82rem;
+    margin-bottom: 28px;
+  }
+
+  .price-features {
+    list-style: none;
+    margin-bottom: 32px;
+    text-align: left;
+  }
+
+  .price-features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255,255,255,.75);
+    font-size: .9rem;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+
+  .price-features li::before {
+    content: '✓';
+    color: var(--gold);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .guarantee {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-top: 24px;
+    text-align: left;
+  }
+
+  .guarantee-icon { font-size: 1.8rem; flex-shrink: 0; }
+
+  .guarantee-text {
+    font-size: .82rem;
+    color: rgba(255,255,255,.55);
+    line-height: 1.5;
+  }
+
+  .guarantee-text strong {
+    display: block;
+    color: var(--white);
+    font-size: .88rem;
+    margin-bottom: 2px;
+  }
+
+  /* ── CTA FINAL ── */
+  .cta-final {
+    background: linear-gradient(160deg, var(--navy) 0%, #162336 100%);
+    text-align: center;
+    padding: 100px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-final::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(232,160,32,.1) 0%, transparent 70%);
+  }
+
+  .cta-final .section-title { color: var(--white); margin: 0 auto 12px; max-width: 600px; }
+  .cta-final .section-sub  { margin: 0 auto 36px; max-width: 500px; color: rgba(255,255,255,.55); }
+
+  .cta-final .btn-primary {
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060e18;
+    color: rgba(255,255,255,.3);
+    text-align: center;
+    padding: 28px 24px;
+    font-size: .8rem;
+    letter-spacing: .5px;
+  }
+
+  footer span { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateY(30px) rotate(-2deg); }
+    to   { opacity: 1; transform: translateY(0) rotate(0deg); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50%       { transform: translateY(-10px) rotate(1deg); }
+  }
+
+  .book-wrap { animation: float 5s ease-in-out infinite; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 680px) {
+    .hero-grid { grid-template-columns: 1fr; text-align: center; }
+    .ebook-visual { order: -1; }
+    .social-bar { gap: 24px; }
+    .price-box { padding: 36px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ════════════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="badge">Ebook Exclusivo · 2026</div>
+      <h1>Do Sonho ao<br><span>Negócio de Sucesso</span></h1>
+      <p>O guia completo que vai transformar sua visão empreendedora em resultados concretos — com estratégias reais, ferramentas práticas e mentalidade vencedora.</p>
+      <div class="hero-cta">
+        <a href="#preco" class="btn-primary">Quero Meu Ebook Agora →</a>
+        <p class="guarantee-note">🔒 Acesso imediato · Garantia de 7 dias</p>
+      </div>
+    </div>
+
+    <div class="ebook-visual">
+      <div class="book-wrap">
+        <div class="book">
+          <div class="book-label">Ebook</div>
+          <div class="book-title">Guia Completo do Empreende&shy;dorismo</div>
+          <div class="book-divider"></div>
+          <div class="book-subtitle">Do Sonho ao<br>Negócio de Sucesso</div>
+        </div>
+        <div class="book-badge">Novo<br>2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SOCIAL PROOF BAR ════════════════════════════════════════════════════ -->
+<div class="social-bar">
+  <div class="stat"><strong>+3.200</strong><span>Empreendedores</span></div>
+  <div class="stat"><strong>4,9★</strong><span>Avaliação Média</span></div>
+  <div class="stat"><strong>5</strong><span>Capítulos Práticos</span></div>
+  <div class="stat"><strong>100%</strong><span>Digital & Imediato</span></div>
+</div>
+
+<!-- ═══ O QUE VOCÊ VAI APRENDER ════════════════════════════════════════════ -->
+<section class="what-bg">
+  <div class="container">
+    <div class="section-label">Conteúdo do Ebook</div>
+    <h2 class="section-title">5 Capítulos que Vão<br>Mudar Sua Visão</h2>
+    <p class="section-sub">Cada capítulo foi desenvolvido para ser aplicado imediatamente — sem enrolação, sem teoria vazia.</p>
+
+    <div class="chapters-grid">
+      <div class="chapter-card">
+        <div class="chapter-num">Capítulo 01</div>
+        <div class="chapter-name">Mentalidade Empreendedora</div>
+        <p class="chapter-desc">Desenvolva as características que separam empreendedores de sucesso dos que desistem no primeiro obstáculo.</p>
+      </div>
+      <div class="chapter-card">
+        <div class="chapter-num">Capítulo 02</div>
+        <div class="chapter-name">Da Ideia ao Modelo de Negócios</div>
+        <p class="chapter-desc">Aprenda a usar o Business Model Canvas e validar sua ideia antes de investir um centavo.</p>
+      </div>
+      <div class="chapter-card">
+        <div class="chapter-num">Capítulo 03</div>
+        <div class="chapter-name">Finanças para Empreendedores</div>
+        <p class="chapter-desc">Fluxo de caixa, ponto de equilíbrio e margem de contribuição explicados de forma simples e prática.</p>
+      </div>
+      <div class="chapter-card">
+        <div class="chapter-num">Capítulo 04</div>
+        <div class="chapter-name">Marketing e Vendas</div>
+        <p class="chapter-desc">Monte seu funil de vendas, construa autoridade com conteúdo e atraia clientes de forma consistente.</p>
+      </div>
+      <div class="chapter-card">
+        <div class="chapter-num">Capítulo 05</div>
+        <div class="chapter-name">Crescimento e Escala</div>
+        <p class="chapter-desc">Processos, time, KPIs e como buscar investimento externo no momento certo para expandir seu negócio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BENEFÍCIOS ══════════════════════════════════════════════════════════ -->
+<section class="benefits-bg">
+  <div class="container">
+    <div class="section-label" style="color:var(--gold)">Por que este ebook?</div>
+    <h2 class="section-title">Tudo que você precisa<br>em um único lugar</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,.5); margin-bottom:48px;">Sem enrolação. Sem teoria irrelevante. Apenas o essencial para você agir.</p>
+
+    <div class="benefits-grid">
+      <div class="benefit">
+        <div class="benefit-icon">⚡</div>
+        <h3>Aplicação Imediata</h3>
+        <p>Cada conceito vem com exemplos e passos práticos para implementar hoje mesmo.</p>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">📊</div>
+        <h3>Ferramentas e Templates</h3>
+        <p>Canvas, planilhas e checklists prontos para você usar no seu negócio.</p>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">🎯</div>
+        <h3>Foco em Resultados</h3>
+        <p>Sem firula. Cada página foi escrita com um único objetivo: gerar resultado para você.</p>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">♾️</div>
+        <h3>Acesso Para Sempre</h3>
+        <p>Comprou uma vez, é seu para sempre. Incluindo todas as atualizações futuras.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DEPOIMENTOS ══════════════════════════════════════════════════════════ -->
+<section class="testimonials-bg">
+  <div class="container">
+    <div class="section-label">Depoimentos</div>
+    <h2 class="section-title">O que dizem quem leu</h2>
+    <p class="section-sub">Empreendedores reais, resultados reais.</p>
+
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"O capítulo de finanças me abriu os olhos. Eu misturava dinheiro pessoal e da empresa há 2 anos. Depois de ler, implementei a separação em 48h e finalmente entendi minha margem real."</p>
+        <div class="testi-author">
+          <div class="avatar">CM</div>
+          <div>
+            <div class="author-name">Carlos Mendes</div>
+            <div class="author-role">Dono de Restaurante · SP</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Tentei empreender 3 vezes e falhei. Com esse guia, entendi onde errei: nunca validei meu modelo antes de investir. Hoje tenho um negócio digital gerando renda consistente."</p>
+        <div class="testi-author">
+          <div cla
